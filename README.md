@@ -91,5 +91,4 @@ package).
 
 ## Status
 
-Local prototype only. Not submitted anywhere. Maintainer
-email: prabhu.evals@gmail.com (set 2026-11-24).
+Local prototype only. Not submitted anywhere.
