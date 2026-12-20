@@ -1,5 +1,7 @@
 # judgeaudit 0.1.0
 
+* Released on CRAN on December 20, 2026. Design and analysis of human gold standard audits of an AI judge: `judge_design()` sizes the human audit, `judge_audit()` reports agreement with intervals, and `judge_adjust()` corrects prevalence for judge error. Works offline on labels you already have and never calls a language model. Install with `install.packages("judgeaudit")`.
+
 * First submission-preparation release (2026-11-25): version
   bumped from the 0.0.1 local prototype; maintainer email set
   to prabhu.evals@gmail.com (the placeholder carried through
