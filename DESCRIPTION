@@ -15,7 +15,8 @@ Description: Design how many human labels are needed to audit an
     The package never calls a language model: it works offline on
     labels the user already has.
 License: MIT + file LICENSE
-URL: https://github.com/pchi1606/judgeaudit
+URL: https://pchi1606.github.io/judgeaudit/,
+    https://github.com/pchi1606/judgeaudit
 BugReports: https://github.com/pchi1606/judgeaudit/issues
 Encoding: UTF-8
 Language: en-US
