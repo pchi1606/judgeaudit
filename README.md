@@ -7,6 +7,7 @@ Links: [CRAN](https://cran.r-project.org/web/packages/judgeaudit/) ·
 [DOI](https://doi.org/10.32614/CRAN.package.judgeaudit) ·
 [Source](https://github.com/pchi1606/judgeaudit) ·
 [Issues](https://github.com/pchi1606/judgeaudit/issues) ·
+[Documentation](https://pchi1606.github.io/judgeaudit/) ·
 [Live demo](https://judgeaudit-demo.streamlit.app/)
 
 ## What it does
