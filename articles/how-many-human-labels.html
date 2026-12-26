@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">judgeaudit</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -28,13 +28,8 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
+<li class="nav-item"><a class="nav-link" href="../articles/judgeaudit.html">Get started</a></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
-<li class="active nav-item dropdown">
-  <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/how-many-human-labels.html">How many human labels do you need to audit an AI judge?</a></li>
-  </ul>
-</li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul>
 <ul class="navbar-nav">
@@ -75,7 +70,7 @@ true prevalence of 0.30, judge sensitivity 0.85 (the share of truly
 positive items the judge calls positive), and judge specificity 0.90
 (the share of truly negative items the judge calls negative).</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://pchi1606.github.io/judgeaudit/">judgeaudit</a></span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://pchi1606.github.io/judgeaudit">judgeaudit</a></span><span class="op">)</span></span></code></pre></div>
 <div class="section level2">
 <h2 id="step-1-size-the-audit-before-you-label">Step 1: size the audit before you label<a class="anchor" aria-label="anchor" href="#step-1-size-the-audit-before-you-label"></a>
 </h2>
@@ -93,9 +88,9 @@ within plus or minus 0.05 at 95 percent confidence.</p>
 <span><span class="co">#&gt;  specificity      0.05             NA            139              199</span></span>
 <span><span class="co">#&gt; Required total audit n: 654 </span></span>
 <span><span class="co">#&gt; Assumptions:</span></span>
-<span><span class="co">#&gt;  - Normal-approximation planning: n = z^2 p(1-p)/w^2, z = 1.9600 (conf_level=0.95). </span></span>
+<span><span class="co">#&gt;  - Normal approximation planning: n = z^2 p(1-p)/w^2, z = 1.9600 (conf_level=0.95). </span></span>
 <span><span class="co">#&gt;  - Total n for sensitivity = ceil(n_pos / prevalence); for specificity = ceil(n_neg / (1-prevalence)); required total is the max over targets. </span></span>
-<span><span class="co">#&gt;  - At total_n=654 and prevalence=0.300, expected positives=197, negatives=457. </span></span>
+<span><span class="co">#&gt;  - At total_n=654 and prevalence=0.3, expected positives=197 (rounded up), negatives=457. </span></span>
 <span><span class="co">#&gt;  - Planning uses the normal (Wald) approximation; judge_audit() reports Wilson score intervals, so the achieved interval width can differ slightly from the target.</span></span></code></pre></div>
 <p>The sensitivity target drives the size. It needs 196 human positive
 cases, and at 30 percent prevalence a random sample needs 654 items to
@@ -155,10 +150,9 @@ design assumptions.</p>
 <span><span class="va">a</span></span>
 <span><span class="co">#&gt; judgeaudit audit, n = 654 </span></span>
 <span><span class="co">#&gt; Confusion (rows=human, cols=judge):</span></span>
-<span><span class="co">#&gt;      judge</span></span>
-<span><span class="co">#&gt; human   0   1</span></span>
-<span><span class="co">#&gt;     0 415  49</span></span>
-<span><span class="co">#&gt;     1  27 163</span></span>
+<span><span class="co">#&gt;       judge 0 1</span></span>
+<span><span class="co">#&gt; human 0 415 49</span></span>
+<span><span class="co">#&gt; human 1 27 163</span></span>
 <span><span class="co">#&gt; Agreement=0.884  Kappa=0.727 [0.670, 0.785]</span></span>
 <span><span class="co">#&gt; Sensitivity=0.858 [0.801, 0.900]  Specificity=0.894 [0.863, 0.919]</span></span>
 <span><span class="co">#&gt; Prevalence human=0.291 judge=0.324</span></span></code></pre></div>
@@ -204,7 +198,7 @@ of positive and negative cases.</p>
 <span><span class="va">adj</span></span>
 <span><span class="co">#&gt; judgeaudit Rogan-Gladen adjustment</span></span>
 <span><span class="co">#&gt; Adjusted prevalence=0.295 [0.252, 0.338]</span></span>
-<span><span class="co">#&gt; Note: Delta-method CI; audit and main samples assumed independent. Adjusted estimate truncated to [0,1] in $adjusted; $adjusted_raw is untruncated; CI bounds clamped to [0,1].</span></span></code></pre></div>
+<span><span class="co">#&gt; Note: Delta method CI; audit and main samples assumed independent. Adjusted estimate truncated to [0,1] in $adjusted; $adjusted_raw is untruncated; CI bounds clamped to [0,1].</span></span></code></pre></div>
 <p>The judge called 32.8 percent of the main sample positive. After
 correction, the estimated true prevalence is 0.295 with interval [0.252,
 0.338]. In this simulation the true main sample prevalence was 0.302,

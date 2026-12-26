@@ -38,9 +38,9 @@ d
 #>  specificity      0.05             NA            139              199
 #> Required total audit n: 654 
 #> Assumptions:
-#>  - Normal-approximation planning: n = z^2 p(1-p)/w^2, z = 1.9600 (conf_level=0.95). 
+#>  - Normal approximation planning: n = z^2 p(1-p)/w^2, z = 1.9600 (conf_level=0.95). 
 #>  - Total n for sensitivity = ceil(n_pos / prevalence); for specificity = ceil(n_neg / (1-prevalence)); required total is the max over targets. 
-#>  - At total_n=654 and prevalence=0.300, expected positives=197, negatives=457. 
+#>  - At total_n=654 and prevalence=0.3, expected positives=197 (rounded up), negatives=457. 
 #>  - Planning uses the normal (Wald) approximation; judge_audit() reports Wilson score intervals, so the achieved interval width can differ slightly from the target.
 ```
 
@@ -110,10 +110,9 @@ a <- judge_audit(human, judge)
 a
 #> judgeaudit audit, n = 654 
 #> Confusion (rows=human, cols=judge):
-#>      judge
-#> human   0   1
-#>     0 415  49
-#>     1  27 163
+#>       judge 0 1
+#> human 0 415 49
+#> human 1 27 163
 #> Agreement=0.884  Kappa=0.727 [0.670, 0.785]
 #> Sensitivity=0.858 [0.801, 0.900]  Specificity=0.894 [0.863, 0.919]
 #> Prevalence human=0.291 judge=0.324
@@ -165,7 +164,7 @@ adj <- judge_adjust(apparent = apparent,
 adj
 #> judgeaudit Rogan-Gladen adjustment
 #> Adjusted prevalence=0.295 [0.252, 0.338]
-#> Note: Delta-method CI; audit and main samples assumed independent. Adjusted estimate truncated to [0,1] in $adjusted; $adjusted_raw is untruncated; CI bounds clamped to [0,1].
+#> Note: Delta method CI; audit and main samples assumed independent. Adjusted estimate truncated to [0,1] in $adjusted; $adjusted_raw is untruncated; CI bounds clamped to [0,1].
 ```
 
 The judge called 32.8 percent of the main sample positive. After
