@@ -2,16 +2,23 @@
 % Please edit documentation in R/judge_audit.R
 \name{judge_audit}
 \alias{judge_audit}
-\title{Analyse a human-gold-standard audit of an AI judge}
+\title{Analyze a human gold standard audit of an AI judge}
 \usage{
 judge_audit(human, judge, conf_level = 0.95)
 }
 \arguments{
 \item{human}{Human gold labels: numeric or logical 0/1, or a
-two-level factor (second level treated as positive). If both
+two level factor (second level treated as positive). Missing
+labels (\code{NA}) are not supported and are an error; remove or
+impute them first. If both
 \code{human} and \code{judge} are factors, they must have
 identical levels in the same order; a mismatch is an error,
-not a silent recoding.}
+not a silent recoding. If exactly one input is a factor whose
+levels are \code{0}/\code{1} (or \code{FALSE}/\code{TRUE}) and
+the other is numeric or logical, the factor's second level
+must be the positive value (\code{1} or \code{TRUE}); reversed
+levels are an error, not a silent inversion. A factor with
+\code{NA} as a level is likewise a missing label error.}
 
 \item{judge}{Judge labels, same coding and length as
 \code{human}.}
@@ -27,8 +34,16 @@ columns = judge), \code{agreement} (point estimate),
 \code{specificity} (data frames: \code{estimate}, \code{lower},
 \code{upper}, Wilson score intervals),
 \code{prevalence_human}, \code{prevalence_judge},
-\code{kappa_paradox_warning} (logical), \code{warning_message},
-\code{conf_level}, and \code{kappa_se_note}.
+\code{kappa_undefined} (logical, \code{TRUE} only for the
+genuine undefined kappa), \code{kappa_paradox_warning}
+(logical), \code{warning_message}
+(\code{NA} when no kappa paradox is flagged), \code{conf_level},
+and \code{kappa_se_note}. The \code{kappa} estimate, standard
+error, and interval are \code{NA} when chance agreement is 1
+(both margins constant in the same class; see Details), and the
+sensitivity or specificity estimate and interval are \code{NA}
+when the
+corresponding human class is absent.
 }
 \description{
 Given paired human gold labels and judge labels on the same
@@ -38,20 +53,33 @@ sensitivity and specificity with Wilson score intervals, and
 human versus judge (apparent) prevalence.
 }
 \details{
-A kappa-paradox warning is flagged when observed agreement
+A kappa paradox warning is flagged when observed agreement
 is high (>= 0.8), either margin's
 prevalence is extreme (< 0.1 or > 0.9) and kappa is much lower
 than observed agreement (agreement - kappa > 0.2): high
 agreement with low kappa driven by skewed marginals, not
 necessarily by a bad judge. The kappa standard error uses the
 approximation \code{sqrt(po(1-po) / (n (1-pe)^2))}, which
-ignores the sampling variability of the chance-agreement term
+ignores the sampling variability of the chance agreement term
 and can understate the true uncertainty; the reported interval
 is a Wald interval on that approximate standard error, clamped
 to [-1, 1], and should be treated as approximate. If one
 class is absent from the human labels, the corresponding
 sensitivity or specificity is undefined (\code{NA}) and a warning
 is issued.
+
+Edge cases: kappa is \code{NA}, with \code{NA} standard error and
+interval, only when chance agreement \code{pe} is 1, which needs
+both margins constant in the same class (every human and
+judge label 0, or every label 1), so kappa is a 0/0 form.
+One constant margin alone does not make kappa \code{NA}: if, say,
+every human label is 0 but the judge varies, kappa is 0 and
+sensitivity is \code{NA} with a warning, while specificity is
+still estimated. Perfect agreement with both classes present
+gives kappa 1 with standard error 0 and interval [1, 1].
+At least 4 paired labels are required; that floor only keeps
+the arithmetic defined and is far below a useful audit size
+(see \code{judge_design()}).
 }
 \examples{
 h <- c(1, 1, 0, 0, 1, 0, 1, 0, 0, 1)
@@ -61,11 +89,11 @@ judge_audit(h, j)
 \references{
 Cohen, J. (1960). A coefficient of agreement for nominal
 scales. \emph{Educational and Psychological Measurement}, 20(1),
-37-46.
+37 to 46.
 
 Wilson, E. B. (1927). Probable inference, the law of
 succession, and statistical inference. \emph{Journal of the
-American Statistical Association}, 22(158), 209-212.
+American Statistical Association}, 22(158), 209 to 212.
 }
 \seealso{
 Other judge audit functions:

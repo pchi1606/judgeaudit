@@ -2,8 +2,6 @@
 .Rhistory
 .RData
 .Ruserdata
-validation/
-battery/
-*.tar.gz
-*.Rcheck/
+/*.tar.gz
+/*.Rcheck/
 docs/

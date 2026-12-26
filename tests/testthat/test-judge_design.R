@@ -1,4 +1,4 @@
-test_that("design returns a table and the hand-computed n_pos", {
+test_that("design returns a table and the hand computed n_pos", {
   d1 <- judge_design(0.85, 0.90, 0.30,
                      halfwidth_se = 0.05, halfwidth_sp = 0.05)
   expect_true(is.data.frame(d1$table))
@@ -27,7 +27,7 @@ test_that("full width and halfwidth agree", {
   expect_equal(d_full$n_pos, d1$n_pos)
 })
 
-test_that("kappa row is labelled approximate", {
+test_that("kappa row is labeled approximate", {
   d_k <- judge_design(0.85, 0.90, 0.30, kappa = 0.7,
                       target_kappa_halfwidth = 0.05)
   expect_true(any(grepl("APPROXIMATE", d_k$table$target)))
@@ -40,8 +40,8 @@ test_that("design rejects invalid inputs", {
                             width_se = 0.10))
 })
 
-# Fix cycle 3 (Gemini UI seat, cycle-2 build): full widths are
-# validated in (0, 1) with a message citing that range.
+# Full widths are validated in (0, 1) with a message
+# citing that range.
 test_that("design validates full width in (0, 1)", {
   expect_error(judge_design(0.85, 0.9, 0.3, width_se = 1),
                "\\(0, 1\\)")
@@ -49,8 +49,6 @@ test_that("design validates full width in (0, 1)", {
                "\\(0, 1\\)")
 })
 
-# Mirrors the standalone runner's fix-cycle regression checks
-# (tests/run_tests.R) so testthat::test_check runs them too.
 test_that("design rejects NA or vector target_kappa_halfwidth", {
   expect_error(judge_design(0.85, 0.9, 0.3, kappa = 0.7,
                             target_kappa_halfwidth = NA_real_))

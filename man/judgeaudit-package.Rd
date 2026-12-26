@@ -4,14 +4,27 @@
 \name{judgeaudit-package}
 \alias{judgeaudit}
 \alias{judgeaudit-package}
-\title{judgeaudit: Design and Analysis of Human Gold-Standard
-Audits of AI Judges}
+\title{judgeaudit: Design and Analysis of Human Gold Standard Audits
+of AI Judges}
 \description{
 Design how many human labels are needed to audit an
-'LLM-as-judge' or AI annotator against human gold labels,
-analyse agreement with confidence intervals, and compute
-misclassification-adjusted prevalence. The package never calls
+LLM as judge or AI annotator against human gold labels,
+analyze agreement with confidence intervals, and compute
+prevalence adjusted for misclassification. The package never calls
 a language model: it works offline on labels the user already
 has.
+}
+\seealso{
+Useful links:
+\itemize{
+  \item \url{https://pchi1606.github.io/judgeaudit}
+  \item \url{https://github.com/pchi1606/judgeaudit}
+  \item Report bugs at \url{https://github.com/pchi1606/judgeaudit/issues}
+}
+
+}
+\author{
+\strong{Maintainer}: Prabhu Rangaraju \email{prabhu.evals@gmail.com} (\href{https://orcid.org/0009-0009-1861-1401}{ORCID})
+
 }
 \keyword{internal}

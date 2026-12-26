@@ -20,7 +20,7 @@ test_that("audit recovers constructed Se and Sp", {
   expect_gt(a2$sensitivity$upper, 0.8)
 })
 
-test_that("kappa-paradox warning fires at extreme prevalence", {
+test_that("kappa paradox warning fires at extreme prevalence", {
   hh <- c(rep(1, 5), rep(0, 95))
   jj <- hh
   jj[1:3] <- 0
@@ -46,8 +46,6 @@ test_that("audit rejects invalid inputs", {
   expect_error(judge_audit(c(1, 0, NA, 1), c(1, 0, 1, 1)))
 })
 
-# Mirrors the standalone runner's fix-cycle regression checks
-# (tests/run_tests.R) so testthat::test_check runs them too.
 test_that("kappa CI is clamped to [-1, 1]", {
   h1 <- rep(c(1, 0), each = 50)
   j1 <- h1
@@ -61,8 +59,8 @@ test_that("audit warns when a class is absent", {
   expect_warning(judge_audit(rep(0, 20), rep(0, 20)))
 })
 
-# Fix cycle 3 (Gemini UI seat, cycle-2 build): the paradox is
-# HIGH agreement with low kappa; low agreement must not flag.
+# The paradox is high agreement with low kappa; low
+# agreement must not flag.
 test_that("no paradox flag at low agreement with negative kappa", {
   h_low <- c(rep(1, 10), rep(0, 190))
   j_low <- c(rep(1, 2), rep(0, 8), rep(1, 97), rep(0, 93))
@@ -72,7 +70,7 @@ test_that("no paradox flag at low agreement with negative kappa", {
   expect_false(a_low$kappa_paradox_warning)
 })
 
-# Fix cycle 2 (Gemini UI seat retest): factor alignment.
+# Factor alignment.
 test_that("mismatched factor levels error instead of silent recoding", {
   h <- rep(c(1, 0), each = 50)
   j2 <- h
@@ -87,4 +85,18 @@ test_that("mismatched factor levels error instead of silent recoding", {
   one <- judge_audit(factor(h, levels = c(0, 1)), j2)
   a2 <- judge_audit(h, j2)
   expect_equal(one$kappa$estimate, a2$kappa$estimate)
+})
+
+test_that("kappa is NA only when both margins share one class", {
+  both <- suppressWarnings(judge_audit(rep(0, 20), rep(0, 20)))
+  expect_true(is.na(both$kappa$estimate))
+  expect_true(is.na(both$kappa$se))
+  out <- capture.output(print(both))
+  expect_true(any(grepl("chance agreement is 1", out,
+                        fixed = TRUE)))
+  one <- suppressWarnings(
+    judge_audit(rep(0, 20), c(rep(0, 18), 1, 1)))
+  expect_equal(one$kappa$estimate, 0)
+  expect_true(is.na(one$sensitivity$estimate))
+  expect_false(is.na(one$specificity$estimate))
 })

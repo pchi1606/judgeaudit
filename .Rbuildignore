@@ -1,4 +1,5 @@
 ^validation$
+^\.gitignore$
 ^battery$
 ^README\.Rmd$
 ^LICENSE\.md$
@@ -9,6 +10,5 @@
 ^Meta$
 .*\.tar\.gz$
 ^_pkgdown\.yml$
-^docs$
 ^pkgdown$
-^vignettes/articles$
+^docs$

@@ -1,20 +1,30 @@
 # pkgdown configuration for judgeaudit.
-# Confirm the url resolves (GitHub Pages enabled for the repo)
-# before any deploy. Excluded from the built package via
-# .Rbuildignore (^_pkgdown\.yml$ and ^docs$).
-url: https://pchi1606.github.io/judgeaudit/
+# Url verified live 2026-12-21. Excluded from the built package via
+# .Rbuildignore (^_pkgdown\.yml$, ^pkgdown$ and ^docs$).
+url: https://pchi1606.github.io/judgeaudit
 template:
   bootstrap: 5
 home:
-  title: "judgeaudit: human gold-standard audits of AI judges"
+  links:
+    - text: Documentation
+      href: https://pchi1606.github.io/judgeaudit
+    - text: CRAN
+      href: https://CRAN.R-project.org/package=judgeaudit
+    - text: DOI
+      href: https://doi.org/10.32614/CRAN.package.judgeaudit
+    - text: Source
+      href: https://github.com/pchi1606/judgeaudit
+    - text: Issues
+      href: https://github.com/pchi1606/judgeaudit/issues
+  title: "judgeaudit: human gold standard audits of AI judges"
   description: >
     Design how many human labels are needed to audit an AI judge,
-    analyse agreement with confidence intervals, and correct
+    analyze agreement with confidence intervals, and correct
     prevalence for judge error. Works offline on labels you
     already have. Never calls a language model.
 navbar:
   structure:
-    left: [intro, reference, articles, news]
+    left: [intro, reference, news]
     right: [github]
   components:
     github:

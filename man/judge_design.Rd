@@ -2,7 +2,7 @@
 % Please edit documentation in R/judge_design.R
 \name{judge_design}
 \alias{judge_design}
-\title{Design a human-gold-standard audit of an AI judge}
+\title{Design a human gold standard audit of an AI judge}
 \usage{
 judge_design(
   sensitivity,
@@ -25,10 +25,10 @@ judge_design(
 \item{prevalence}{Expected human (gold) prevalence of the
 positive class, in (0, 1).}
 
-\item{halfwidth_se}{Target CI half-width for sensitivity, a
+\item{halfwidth_se}{Target CI half width for sensitivity, a
 single number in (0, 0.5), or \code{NULL}.}
 
-\item{halfwidth_sp}{Target CI half-width for specificity, a
+\item{halfwidth_sp}{Target CI half width for specificity, a
 single number in (0, 0.5), or \code{NULL}.}
 
 \item{width_se}{Target CI full width for sensitivity, a single
@@ -40,32 +40,39 @@ number in (0, 1) (alternative to \code{halfwidth_sp}).}
 \item{kappa}{Expected Cohen's kappa, in (0, 1); only used with
 \code{target_kappa_halfwidth}.}
 
-\item{target_kappa_halfwidth}{Target CI half-width for kappa, a
+\item{target_kappa_halfwidth}{Target CI half width for kappa, a
 single number in (0, 0.5), or \code{NULL} (approximate; see
 Details).}
 
-\item{conf_level}{Confidence level, default 0.95.}
+\item{conf_level}{Confidence level, a single number strictly
+between 0 and 1 (equivalently, alpha = 1 - conf_level must
+lie strictly between 0 and 1), default 0.95. Required counts
+above 1e12 are an error, not a returned design: widen the
+target half width or use a less extreme prevalence.}
 }
 \value{
 An object of class \code{"judge_design"}: a list with
 components \code{table} (a data frame with one row per target and
 columns \code{target}, \code{halfwidth}, \code{n_pos_required},
-\code{n_neg_required}, \code{total_n_required}), \code{n_pos},
-\code{n_neg}, \code{total_n} (the required totals),
-\code{expected_pos}, \code{expected_neg}, \code{conf_level}, and
+\code{n_neg_required}, \code{total_n_required}; the required
+count for a class a target does not constrain is \code{NA}),
+\code{n_pos} and \code{n_neg} (\code{NA} when no target
+constrains that class), \code{total_n} (the required total),
+\code{expected_pos} (expected positives, rounded up;
+\code{expected_neg} is the remainder), \code{conf_level}, and
 \code{assumptions} (a character vector documenting the method).
 }
 \description{
-Computes how many human-labelled cases are needed so that the
+Computes how many human labeled cases are needed so that the
 sensitivity and/or specificity of a judge (estimated against
-human gold labels) is measured to a target confidence-interval
-half-width.
+human gold labels) is measured to a target confidence interval
+half width.
 }
 \details{
-Method: normal-approximation planning,
+Method: normal approximation planning,
 \code{n_pos = z^2 Se(1-Se)/w^2} positives are needed for
 sensitivity and \code{n_neg = z^2 Sp(1-Sp)/w^2} negatives for
-specificity, where \code{w} is the target half-width. With human
+specificity, where \code{w} is the target half width. With human
 prevalence \code{prevalence}, the total audit size implied by
 each target is \code{n_pos / prevalence} and
 \code{n_neg / (1 - prevalence)}; the required total is the
@@ -79,7 +86,7 @@ therefore differ slightly from the planned target.
 Kappa: if \code{target_kappa_halfwidth} is given, a simple
 approximation is used: treating kappa roughly like a proportion
 with variance \code{kappa(1 - kappa)/n},
-\code{n = z^2 kappa(1 - kappa)/w^2}. This is labelled
+\code{n = z^2 kappa(1 - kappa)/w^2}. This is labeled
 APPROXIMATE in the output; it ignores the prevalence dependence
 of kappa's true variance and should be used only for rough
 planning.
@@ -92,7 +99,7 @@ judge_design(sensitivity = 0.85, specificity = 0.90,
 \references{
 Cohen, J. (1960). A coefficient of agreement for nominal
 scales. \emph{Educational and Psychological Measurement}, 20(1),
-37-46.
+37 to 46.
 }
 \seealso{
 Other judge audit functions:
